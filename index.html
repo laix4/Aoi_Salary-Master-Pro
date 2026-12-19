@@ -2708,12 +2708,12 @@
 
     function renderTrendChart(selectedMonth) {
         const today = new Date();
-        const realCurrentMonthStr = getSalaryMonth(today.toISOString().split('T')[0]);
+        const targetMonthStr = selectedMonth || getSalaryMonth(today.toISOString().split('T')[0]);
         
-        let prevMonthStr1 = getPrevMonthStr(realCurrentMonthStr);
+        let prevMonthStr1 = getPrevMonthStr(targetMonthStr);
         let prevHasData1 = monthlyConfigs[prevMonthStr1] !== undefined || records.some(r => r.salaryMonth === prevMonthStr1);
         let prevSalary1 = prevHasData1 ? getMonthlyStats(prevMonthStr1).salary : null;
-        let statsCurrent = getMonthlyStats(realCurrentMonthStr);
+        let statsCurrent = getMonthlyStats(targetMonthStr);
         let currentTrendStatus = getTrendStatus(statsCurrent.salary, prevSalary1);
         const showIncentiveDetails = incentiveConfig.enabled !== false;
         let trendHTML1 = buildTrendHTML(
