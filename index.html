@@ -42,17 +42,18 @@
             overflow-x: hidden; 
             font-size: 16px; 
         }
-        
-        .container {
-            position: relative;
-            max-width: 1200px;
-            width: 100%; 
-            margin: 0 auto;
-            background: #fff;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            overflow: hidden; 
+
+        /* ================= PRO 精簡/完整版切換彩蛋模組 ================= */
+        body:not(.pro-mode) .pro-only {
+            display: none !important;
+        }
+
+        .laix4-egg-wrapper {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            max-width: 100%;
         }
 
         .designer-tag {
@@ -64,6 +65,138 @@
             padding: 6px 12px;
             border-radius: 12px;
             white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: opacity 0.2s ease, transform 0.15s ease;
+        }
+
+        .designer-tag:active {
+            transform: scale(0.95);
+            opacity: 0.75;
+        }
+
+        .pro-switch-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            max-width: 0;
+            opacity: 0;
+            overflow: hidden;
+            pointer-events: none;
+            transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+
+        .pro-switch-box.revealed {
+            max-width: 110px;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .pro-badge-label {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: #888;
+            transition: color 0.25s ease;
+            user-select: none;
+        }
+
+        body.pro-mode .pro-badge-label {
+            color: var(--primary-color);
+        }
+
+        .pro-toggle {
+            position: relative;
+            display: inline-block;
+            width: 36px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .pro-toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+            position: absolute;
+        }
+
+        .pro-slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: #cbd5e1;
+            border-radius: 999px;
+            transition: background-color 0.25s ease;
+        }
+
+        .pro-slider::before {
+            content: "";
+            position: absolute;
+            height: 14px;
+            width: 14px;
+            left: 3px;
+            bottom: 3px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .pro-toggle input:checked + .pro-slider {
+            background: linear-gradient(135deg, var(--primary-hover), var(--primary-color));
+        }
+
+        .pro-toggle input:checked + .pro-slider::before {
+            transform: translateX(16px);
+        }
+
+        /* ================= PRO 彩蛋 Toast 提示通知 ================= */
+        .pro-toast {
+            position: fixed;
+            left: 50%;
+            bottom: 28px;
+            transform: translate(-50%, 16px) scale(0.95);
+            background: rgba(65, 48, 92, 0.94);
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            box-shadow: 0 10px 26px rgba(65, 48, 92, 0.28);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 10000;
+            white-space: nowrap;
+            max-width: calc(100vw - 32px);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .pro-toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0) scale(1);
+        }
+
+        .pro-toast.pro-active {
+            background: linear-gradient(135deg, rgb(115, 88, 160), rgb(65, 48, 92));
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        
+        .container {
+            position: relative;
+            max-width: 1200px;
+            width: 100%; 
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            overflow: hidden; 
         }
 
         .btn-lang {
@@ -1341,6 +1474,7 @@
             .container { padding: 15px; overflow-x: hidden; width: 100%; border-radius: 10px;}
             
             .designer-tag, .btn-lang { font-size: 12px; padding: 5px 10px; }
+            .laix4-egg-wrapper { gap: 6px; }
             .header-section {
                 margin-top: 5px;
                 grid-template-columns: minmax(0, 1fr) auto;
@@ -1457,6 +1591,115 @@
             .mobile-input-wrapper { display:inline-flex; align-items:center; gap:4px; font-size:14px; }
             .mobile-input-wrapper span { min-width: 22px; text-align: right; font-weight: bold; }
         }
+
+        /* ================= PRO 模式專屬低調微光與徽章 ================= */
+        @keyframes proShimmer {
+            0%   { transform: translateX(-140%) skewX(-20deg); }
+            35%  { transform: translateX(220%) skewX(-20deg); }
+            100% { transform: translateX(220%) skewX(-20deg); }
+        }
+
+        /* 1. 主容器頂部 3px 低調漸層飾條 */
+        body.pro-mode .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(
+                90deg,
+                var(--dashboard-bg) 0%,
+                var(--primary-hover) 45%,
+                var(--danger-color) 100%
+            );
+            pointer-events: none;
+        }
+
+        /* 2. 標題列底部改為柔和漸層微光線 */
+        .header-section {
+            position: relative;
+        }
+
+        body.pro-mode .header-section {
+            border-bottom-color: transparent;
+        }
+
+        body.pro-mode .header-section::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -2px;
+            height: 2px;
+            background: linear-gradient(
+                90deg,
+                var(--primary-color) 0%,
+                var(--primary-hover) 55%,
+                rgba(255, 127, 80, 0.85) 100%
+            );
+            box-shadow: 0 2px 10px rgba(94, 72, 132, 0.28);
+            pointer-events: none;
+        }
+
+        /* 3. Designed by laix4 專屬質感底色、微光掃過與迷你徽章 */
+        body.pro-mode .designer-tag {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #ffffff;
+            background: linear-gradient(135deg, var(--dashboard-bg), var(--primary-hover));
+            box-shadow: 0 2px 10px rgba(94, 72, 132, 0.26);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        /* 低調流光掃過（每 5 秒輕掃一次，不干擾閱讀） */
+        body.pro-mode .designer-tag::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 45%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.28),
+                transparent
+            );
+            animation: proShimmer 5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        /* 右側迷你 PRO 徽章 */
+        body.pro-mode .designer-tag::after {
+            content: "✦ PRO";
+            font-size: 0.72em;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            padding: 1px 6px;
+            border-radius: 999px;
+            color: #fff6e9;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            line-height: 1.3;
+        }
+
+        /* 當右側滑動開關展開時，徽章縮成 ✦ 避免出現兩個 PRO */
+        body.pro-mode .laix4-egg-wrapper:has(.pro-switch-box.revealed) .designer-tag::after {
+            content: "✦";
+            padding: 1px 5px;
+        }
+
+        /* 尊重系統減少動態效果設定 */
+        @media (prefers-reduced-motion: reduce) {
+            body.pro-mode .designer-tag::before {
+                animation: none;
+                display: none;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1473,7 +1716,17 @@
             </span>
             <div class="left-tags">
                 <button class="btn-lang" onclick="toggleLang()" data-i18n="lang_btn">🌐 Tiếng Việt</button>
-                <span class="designer-tag">Designed by laix4</span>
+                <div class="laix4-egg-wrapper">
+                    <span id="laix4Trigger" class="designer-tag">Designed by laix4</span>
+                    <!-- 彩蛋：連點 3 下 Designed by laix4 後滑出 PRO 切換開關 -->
+                    <div id="proSwitchBox" class="pro-switch-box">
+                        <span class="pro-badge-label">PRO</span>
+                        <label class="pro-toggle" aria-label="切換 PRO 完整版">
+                            <input type="checkbox" id="proModeToggle">
+                            <span class="pro-slider"></span>
+                        </label>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -1529,8 +1782,8 @@
             <span class="edit-hint" data-i18n="period_edit_hint">(點擊日期即可修改計薪週期)</span>
         </div>
 
-        <!-- 加班激勵獎金總開關 (Toggle Switch) -->
-        <div class="incentive-toggle-bar">
+        <!-- 加班激勵獎金總開關 (PRO 專屬) -->
+        <div class="incentive-toggle-bar pro-only">
             <label>
                 <span data-i18n="inc_feature_toggle">🏆 顯示加班激勵獎金</span>
                 <span class="switch-control">
@@ -1541,8 +1794,8 @@
         </div>
     </div>
 
-    <!-- 獨立模組：加班激勵獎金（不併入月薪與加班費，預設收摺，達標時直接於標籤顯示總額） -->
-    <div class="incentive-card" id="incentiveBonusSection">
+    <!-- 獨立模組：加班激勵獎金（PRO 專屬，不併入月薪與加班費，預設收摺，達標時直接於標籤顯示總額） -->
+    <div class="incentive-card pro-only" id="incentiveBonusSection">
         <div class="incentive-header" onclick="toggleSection('inc-main-content', 'inc-main-icon')">
             <div class="incentive-title-wrap">
                 <h3 data-i18n="inc_title">🏆 加班激勵獎金（獨立計算）</h3>
@@ -1670,8 +1923,8 @@
         </div>
     </div>
 
-    <!-- 快速新增加班紀錄區塊（預設隱藏，由第 4 區塊開關控制） -->
-    <div id="quickAddOvertimeBar" class="quick-add-bar hidden">
+    <!-- 快速新增加班紀錄區塊（PRO 專屬，預設隱藏，由第 4 區塊開關控制） -->
+    <div id="quickAddOvertimeBar" class="quick-add-bar pro-only hidden">
         <button type="button" id="btnQuickAddOvertime" class="quick-add-btn" onclick="triggerQuickAdd()">
             <span id="quickAddBtnText" class="quick-add-btn-text">新增加班紀錄</span>
         </button>
@@ -1826,8 +2079,8 @@
 
                 <button class="btn-submit" onclick="addRecord()" data-i18n="btn_add_record">⬇️ 新增 / 更新此筆紀錄</button>
 
-                <!-- 快速鍵啟用開關與自訂名稱／音效設定（預設收折） -->
-                <div class="quick-setting-box">
+                <!-- 快速鍵啟用開關與自訂名稱／音效設定（PRO 專屬，預設收折） -->
+                <div class="quick-setting-box pro-only">
                     <div class="quick-toggle-header" onclick="toggleSection('quickNameCollapse', 'quick-name-icon')">
                         <span data-i18n="quick_add_toggle">⚡ 啟用快速鍵</span>
                         <div class="quick-toggle-actions">
@@ -1911,8 +2164,8 @@
         </div>
     </div>
 
-    <!-- 月度薪資趨勢圖表與已結算指標卡片（預設收摺） -->
-    <div style="background: #fff; padding: 20px 15px; border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 25px;">
+    <!-- 月度薪資趨勢圖表與已結算指標卡片（PRO 專屬，預設收摺） -->
+    <div id="trendChartSection" class="pro-only" style="background: #fff; padding: 20px 15px; border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 25px;">
         <div class="collapsible-header" onclick="toggleSection('sec-trend-content', 'sec-trend-icon')">
             <h3 style="margin: 0; color: var(--primary-color);" data-i18n="trend_title">📊 月度薪資趨勢分析</h3>
             <span id="sec-trend-icon" class="toggle-icon" style="transform: rotate(-90deg);">▼</span>
@@ -1980,6 +2233,9 @@
         </div>
     </div>
 </div>
+
+<!-- PRO 彩蛋提示 Toast -->
+<div id="proToast" class="pro-toast" role="status" aria-live="polite"></div>
 
 <script>
     const i18n = {
@@ -2053,7 +2309,11 @@
             'quick_sound_test': '🔊 試聽',
             'quick_sound_upload': '🎵 上傳音檔',
             'quick_sound_reset': '↺ 預設',
-            'quick_sound_size_err': '音檔請小於 5MB！'
+            'quick_sound_size_err': '音檔請小於 5MB！',
+            'pro_toast_unlocked': '✨ 彩蛋解鎖！已顯示 PRO 模式開關',
+            'pro_toast_hidden': '🔒 已隱藏 PRO 模式開關',
+            'pro_toast_on': '🚀 已開啟 PRO 完整版',
+            'pro_toast_off': '🍃 已切換回精簡版'
         },
         'vi': {
             'sys_title': '💰 Tính Lương & Làm Thêm Giờ', 'status_tag': 'Tháng Độc Lập / Đồng Bộ', 'lang_btn': '🌐 中文版',
@@ -2125,7 +2385,11 @@
             'quick_sound_test': '🔊 Nghe thử',
             'quick_sound_upload': '🎵 Tải âm thanh',
             'quick_sound_reset': '↺ Mặc định',
-            'quick_sound_size_err': 'Vui lòng chọn tệp âm thanh nhỏ hơn 5MB!'
+            'quick_sound_size_err': 'Vui lòng chọn tệp âm thanh nhỏ hơn 5MB!',
+            'pro_toast_unlocked': '✨ Mở khóa thành công! Đã hiện nút PRO',
+            'pro_toast_hidden': '🔒 Đã ẩn nút PRO',
+            'pro_toast_on': '🚀 Đã bật phiên bản PRO đầy đủ',
+            'pro_toast_off': '🍃 Đã chuyển về phiên bản rút gọn'
         }
     };
 
@@ -2206,6 +2470,149 @@
     let monthlyConfigs = {}; 
     let incentiveConfig = JSON.parse(JSON.stringify(DEFAULT_INCENTIVE_CONFIG));
     const STORAGE_KEY = 'salaryApp_DynamicMonth_Data';
+    const PRO_STORAGE_KEY = 'laix4_overtime_pro_mode';
+
+    /* ================= PRO 模式狀態、Toast、音效與彩蛋初始化 ================= */
+    function isProMode() {
+        return document.body.classList.contains('pro-mode');
+    }
+    window.isProMode = isProMode;
+
+    let proToastTimer = null;
+    function showProToast(message, isProHighlight = false) {
+        const toast = document.getElementById('proToast');
+        if (!toast) return;
+
+        toast.textContent = message;
+        toast.classList.toggle('pro-active', isProHighlight);
+        toast.classList.remove('show');
+
+        // 強制重繪，讓連續切換時動畫也能重新播放
+        void toast.offsetWidth;
+        toast.classList.add('show');
+
+        clearTimeout(proToastTimer);
+        proToastTimer = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2200);
+    }
+
+    let proAudioCtx = null;
+    function playProSound(type) {
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            if (!proAudioCtx) proAudioCtx = new AudioCtx();
+            if (proAudioCtx.state === 'suspended') proAudioCtx.resume().catch(() => {});
+
+            const now = proAudioCtx.currentTime;
+            const patterns = {
+                // 彩蛋解鎖：輕快上行三音 (C6 -> E6 -> G6)
+                unlock: [
+                    { freq: 1046.5, start: 0.00, dur: 0.14, gain: 0.12, wave: 'sine' },
+                    { freq: 1318.5, start: 0.07, dur: 0.16, gain: 0.12, wave: 'sine' },
+                    { freq: 1568.0, start: 0.14, dur: 0.28, gain: 0.14, wave: 'triangle' }
+                ],
+                // 隱藏開關：柔和下行兩音 (E5 -> C5)
+                hide: [
+                    { freq: 659.25, start: 0.00, dur: 0.11, gain: 0.10, wave: 'sine' },
+                    { freq: 523.25, start: 0.07, dur: 0.18, gain: 0.10, wave: 'sine' }
+                ],
+                // 開啟 PRO 完整版：清亮升級三音 (A5 -> C#6 -> E6)
+                on: [
+                    { freq: 880.0,  start: 0.00, dur: 0.12, gain: 0.11, wave: 'triangle' },
+                    { freq: 1108.7, start: 0.06, dur: 0.15, gain: 0.12, wave: 'triangle' },
+                    { freq: 1318.5, start: 0.12, dur: 0.30, gain: 0.14, wave: 'sine' }
+                ],
+                // 切回精簡版：輕柔下行兩音 (G5 -> D5)
+                off: [
+                    { freq: 783.99, start: 0.00, dur: 0.11, gain: 0.10, wave: 'sine' },
+                    { freq: 587.33, start: 0.07, dur: 0.20, gain: 0.09, wave: 'sine' }
+                ]
+            };
+
+            const notes = patterns[type];
+            if (!notes) return;
+
+            notes.forEach(n => {
+                const osc = proAudioCtx.createOscillator();
+                const gainNode = proAudioCtx.createGain();
+
+                osc.type = n.wave;
+                osc.frequency.setValueAtTime(n.freq, now + n.start);
+
+                // 柔和起音與指數淡出，避免破音或爆音
+                gainNode.gain.setValueAtTime(0.0001, now + n.start);
+                gainNode.gain.linearRampToValueAtTime(n.gain, now + n.start + 0.012);
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+
+                osc.connect(gainNode).connect(proAudioCtx.destination);
+                osc.start(now + n.start);
+                osc.stop(now + n.start + n.dur + 0.02);
+            });
+        } catch (e) {
+            // 靜默容錯，不影響正常切換
+        }
+    }
+
+    function initProModeEasterEgg() {
+        const triggerEl = document.getElementById('laix4Trigger');
+        const switchBox = document.getElementById('proSwitchBox');
+        const proToggle = document.getElementById('proModeToggle');
+        if (!triggerEl || !switchBox || !proToggle) return;
+
+        function applyProMode(isPro, shouldRecalculate = true) {
+            document.body.classList.toggle('pro-mode', isPro);
+            proToggle.checked = isPro;
+            localStorage.setItem(PRO_STORAGE_KEY, isPro ? '1' : '0');
+
+            if (shouldRecalculate) {
+                syncQuickAddUI();
+                updateUI();
+            }
+        }
+
+        // 預設關閉（精簡版），若使用者之前手動開啟過則沿用
+        const savedPro = localStorage.getItem(PRO_STORAGE_KEY) === '1';
+        applyProMode(savedPro, false);
+        if (savedPro) {
+            switchBox.classList.add('revealed');
+        }
+
+        // 彩蛋：0.8 秒內連點 3 下 Designed by laix4 顯示／收合 PRO 開關
+        let tapCount = 0;
+        let tapTimer = null;
+
+        triggerEl.addEventListener('click', () => {
+            tapCount += 1;
+            clearTimeout(tapTimer);
+
+            if (tapCount >= 3) {
+                tapCount = 0;
+                const isRevealed = switchBox.classList.toggle('revealed');
+                if (navigator.vibrate) navigator.vibrate(25);
+                playProSound(isRevealed ? 'unlock' : 'hide');
+                showProToast(
+                    isRevealed ? t('pro_toast_unlocked') : t('pro_toast_hidden'),
+                    isRevealed
+                );
+            } else {
+                tapTimer = setTimeout(() => {
+                    tapCount = 0;
+                }, 800);
+            }
+        });
+
+        proToggle.addEventListener('change', (e) => {
+            const isPro = e.target.checked;
+            applyProMode(isPro, true);
+            playProSound(isPro ? 'on' : 'off');
+            showProToast(
+                isPro ? t('pro_toast_on') : t('pro_toast_off'),
+                isPro
+            );
+        });
+    }
 
     function toggleSection(contentId, iconId) {
         const content = document.getElementById(contentId);
@@ -2220,6 +2627,7 @@
     }
 
     window.onload = function() {
+        initProModeEasterEgg();
         loadMemory(); 
         loadIncentiveConfigToUI();
         const today = new Date();
@@ -2248,9 +2656,25 @@
     }
 
     function exportData() {
-        const data = localStorage.getItem(STORAGE_KEY);
-        if (!data) { alert(t('alert_no_data')); return; }
-        const blob = new Blob([data], { type: "application/json" });
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) { alert(t('alert_no_data')); return; }
+
+        let dataObj;
+        try {
+            dataObj = JSON.parse(raw);
+        } catch (err) {
+            alert(t('alert_format_err'));
+            return;
+        }
+
+        // 一併寫入 PRO 模式、個人名稱膠囊與目前語系設定
+        dataObj.proMode = isProMode();
+        dataObj.userName = document.getElementById('userNameInput')?.value
+            ?? localStorage.getItem('profile_user_name')
+            ?? '';
+        dataObj.lang = currentLang || localStorage.getItem('salaryAppLang') || 'zh';
+
+        const blob = new Blob([JSON.stringify(dataObj)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -2270,6 +2694,22 @@
                 const dataObj = JSON.parse(dataStr);
                 if (dataObj.monthlyConfigs !== undefined || dataObj.settings !== undefined) {
                     localStorage.setItem(STORAGE_KEY, dataStr);
+
+                    // 還原 PRO 模式開關狀態
+                    if (typeof dataObj.proMode === 'boolean') {
+                        localStorage.setItem(PRO_STORAGE_KEY, dataObj.proMode ? '1' : '0');
+                    }
+
+                    // 還原個人名稱膠囊（允許空字串，代表清空名稱）
+                    if (typeof dataObj.userName === 'string') {
+                        localStorage.setItem('profile_user_name', dataObj.userName);
+                    }
+
+                    // 還原語系設定（僅接受有效語系代碼）
+                    if (dataObj.lang === 'zh' || dataObj.lang === 'vi') {
+                        localStorage.setItem('salaryAppLang', dataObj.lang);
+                    }
+
                     alert(t('alert_sync_ok'));
                     location.reload();
                 } else { alert(t('alert_format_err')); }
@@ -2376,6 +2816,7 @@
     async function clearMemory() {
         if(confirm(t('alert_clear'))) {
             localStorage.removeItem(STORAGE_KEY);
+            localStorage.removeItem(PRO_STORAGE_KEY);
             localStorage.removeItem('profile_user_name');
             try { await ProfileAvatarModule.clearAll(); } catch (e) {}
             try { await QuickSoundModule.clearAll(); } catch (e) {}
@@ -2709,13 +3150,14 @@
     function renderTrendChart(selectedMonth) {
         const today = new Date();
         const targetMonthStr = selectedMonth || getSalaryMonth(today.toISOString().split('T')[0]);
+        const proEnabled = isProMode();
         
         let prevMonthStr1 = getPrevMonthStr(targetMonthStr);
         let prevHasData1 = monthlyConfigs[prevMonthStr1] !== undefined || records.some(r => r.salaryMonth === prevMonthStr1);
         let prevSalary1 = prevHasData1 ? getMonthlyStats(prevMonthStr1).salary : null;
         let statsCurrent = getMonthlyStats(targetMonthStr);
         let currentTrendStatus = getTrendStatus(statsCurrent.salary, prevSalary1);
-        const showIncentiveDetails = incentiveConfig.enabled !== false;
+        const showIncentiveDetails = proEnabled && (incentiveConfig.enabled !== false);
         let trendHTML1 = buildTrendHTML(
             statsCurrent.salary,
             prevSalary1,
@@ -2731,6 +3173,9 @@
                 ${trendHTML1}
             </div>
         `;
+
+        // 精簡版（PRO 關閉）時，直接停止後續 6 個月趨勢圖計算與渲染
+        if (!proEnabled) return;
         
         const latestCompleted = getLatestCompletedMonthStr();
         let rightCardMonth = isMonthCompleted(selectedMonth) ? selectedMonth : latestCompleted;
@@ -3052,7 +3497,7 @@
         return actionResult;
     }
 
-    /* ================= 快速新增加班紀錄模組 ================= */
+    /* ================= 快速新增加班紀錄模組 (PRO 專屬) ================= */
     function syncQuickAddUI() {
         const toggleEl = document.getElementById('toggleQuickAdd');
         const barEl = document.getElementById('quickAddOvertimeBar');
@@ -3060,8 +3505,10 @@
         const nameInput = document.getElementById('inputQuickAddName');
         if (!toggleEl || !barEl || !textEl) return;
 
-        const isEnabled = toggleEl.checked;
+        const isEnabled = isProMode() && toggleEl.checked;
         barEl.classList.toggle('hidden', !isEnabled);
+
+        if (!isProMode()) return;
 
         const customLabel = (nameInput?.value || '').trim();
         textEl.textContent = customLabel || t('quick_add_default');
@@ -3075,6 +3522,7 @@
     }
 
     function updateQuickAddPreview() {
+        if (!isProMode()) return;
         const previewEl = document.getElementById('quickAddPreview');
         const delBtn = document.getElementById('btnQuickDelOvertime');
         if (!previewEl) return;
@@ -3108,6 +3556,7 @@
     }
 
     function deleteQuickSelectedOvertime() {
+        if (!isProMode()) return;
         const dateStr = document.getElementById('recordDate')?.value;
         if (!dateStr) return;
 
@@ -3117,6 +3566,7 @@
     }
 
     function triggerQuickAdd() {
+        if (!isProMode()) return;
         const result = addRecord();
         if (!result) return;
 
@@ -3511,12 +3961,12 @@
     }
 
     /* =====================================================================
-- 獨立模組：加班激勵獎金引擎 (Config-Driven，不影響原本薪資計算)
+- 獨立模組：加班激勵獎金引擎 (PRO 專屬，Config-Driven，不影響原本薪資計算)
 - ===================================================================== */
     function applyIncentiveVisibility() {
         const sec = document.getElementById('incentiveBonusSection');
         if (sec) {
-            sec.style.display = (incentiveConfig.enabled !== false) ? 'block' : 'none';
+            sec.style.display = (isProMode() && incentiveConfig.enabled !== false) ? 'block' : 'none';
         }
     }
 
@@ -3527,6 +3977,7 @@
         applyIncentiveVisibility();
         const selectedMonth = document.getElementById('filterMonth').value;
         renderTrendChart(selectedMonth);
+        renderIncentiveBonusSection(selectedMonth);
     }
 
     function loadIncentiveConfigToUI() {
@@ -3695,9 +4146,10 @@
         });
     }
 
-    // 渲染獨立獎金區塊 UI
+    // 渲染獨立獎金區塊 UI（PRO 關閉或功能關閉時直接跳過計算）
     function renderIncentiveBonusSection(selectedMonth) {
         applyIncentiveVisibility();
+        if (!isProMode() || incentiveConfig.enabled === false) return;
         if (!selectedMonth) return;
         const normalized = adaptRecordsForIncentive(records, selectedMonth, incentiveConfig);
         const res = IncentiveBonusEngine.calculate(normalized, selectedMonth, incentiveConfig);
