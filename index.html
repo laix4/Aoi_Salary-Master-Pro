@@ -1758,6 +1758,195 @@
             }
         }
 
+    
+        /* ================= PRO 專屬深色主題切換按鈕 ================= */
+        .btn-dark-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border-radius: 50%;
+            border: 1.5px solid rgba(94, 72, 132, 0.35);
+            background: rgba(94, 72, 132, 0.08);
+            font-size: 14px;
+            line-height: 1;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+            flex-shrink: 0;
+        }
+        .btn-dark-toggle:hover {
+            background: rgba(94, 72, 132, 0.18);
+            transform: rotate(-12deg) scale(1.06);
+        }
+        .btn-dark-toggle:active { transform: scale(0.92); }
+
+        /* ================= PRO 模式專屬深色主題 ================= */
+        body.pro-mode.dark-mode {
+            --primary-color: #8b6fc4;
+            --primary-hover: #a084dc;
+            --primary-light: rgba(139, 111, 196, 0.2);
+            --dashboard-bg: #241c38;
+            --secondary-color: #211e30;
+            --border-color: #36314d;
+            --text-color: #f1f5f9;
+            --text-muted: #a6a2bd;
+            --trend-up-bg: rgba(255, 127, 80, 0.16);
+            --trend-down-bg: rgba(46, 204, 113, 0.16);
+            --trend-down-border: rgba(46, 204, 113, 0.35);
+            background-color: #0f0e17;
+            color: var(--text-color);
+            color-scheme: dark;
+        }
+        body.pro-mode.dark-mode .container {
+            background: #181624;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+        }
+        body.pro-mode.dark-mode .btn-dark-toggle {
+            background: rgba(160, 132, 220, 0.2);
+            border-color: rgba(160, 132, 220, 0.5);
+        }
+        body.pro-mode.dark-mode .editable-title,
+        body.pro-mode.dark-mode h3,
+        body.pro-mode.dark-mode .incentive-title-wrap h3,
+        body.pro-mode.dark-mode .inc-settings-group h4,
+        body.pro-mode.dark-mode .cloud-section h4,
+        body.pro-mode.dark-mode .crop-modal-title,
+        body.pro-mode.dark-mode .quick-toggle-header,
+        body.pro-mode.dark-mode .name-input { color: #e9e4f5; }
+
+        body.pro-mode.dark-mode label,
+        body.pro-mode.dark-mode .form-group label,
+        body.pro-mode.dark-mode .rate-grid label,
+        body.pro-mode.dark-mode .summary-row span,
+        body.pro-mode.dark-mode .summary-row strong,
+        body.pro-mode.dark-mode .inc-field-row label,
+        body.pro-mode.dark-mode .inc-tier-row span,
+        body.pro-mode.dark-mode .quick-name-row label,
+        body.pro-mode.dark-mode .quick-sound-top label,
+        body.pro-mode.dark-mode .incentive-box .ib-label,
+        body.pro-mode.dark-mode .incentive-box .ib-amount,
+        body.pro-mode.dark-mode .detail-col,
+        body.pro-mode.dark-mode .bar-val,
+        body.pro-mode.dark-mode .quick-add-preview .preview-val {
+            color: #e2e8f0 !important;
+        }
+        body.pro-mode.dark-mode p,
+        body.pro-mode.dark-mode .cloud-section p,
+        body.pro-mode.dark-mode .period-range-box,
+        body.pro-mode.dark-mode .disclaimer-box { color: var(--text-muted) !important; }
+
+        body.pro-mode.dark-mode .filter-box,
+        body.pro-mode.dark-mode .incentive-card,
+        body.pro-mode.dark-mode .container > div[style*="background: #fff"],
+        body.pro-mode.dark-mode .disclaimer-box {
+            background: #1f1c2e !important;
+            border-color: var(--border-color) !important;
+        }
+        body.pro-mode.dark-mode .card,
+        body.pro-mode.dark-mode .inc-settings-body {
+            background: #211e30;
+            border-color: var(--border-color);
+        }
+        body.pro-mode.dark-mode .trend-indicator-card,
+        body.pro-mode.dark-mode .inc-settings-group,
+        body.pro-mode.dark-mode .quick-setting-box,
+        body.pro-mode.dark-mode .main-type-switch-bar,
+        body.pro-mode.dark-mode .quick-add-preview {
+            background: #272338;
+            border-color: var(--border-color);
+        }
+        body.pro-mode.dark-mode .period-range-box,
+        body.pro-mode.dark-mode .toggle-switch-group {
+            background: #272338 !important;
+            border-color: #3d3657 !important;
+        }
+        body.pro-mode.dark-mode .filter-box .incentive-toggle-bar label {
+            background: #272338;
+            color: #e9e4f5;
+            border-color: var(--border-color);
+        }
+
+        body.pro-mode.dark-mode input[type="number"],
+        body.pro-mode.dark-mode input[type="text"]:not(.editable-title):not(.name-input),
+        body.pro-mode.dark-mode input[type="date"],
+        body.pro-mode.dark-mode select,
+        body.pro-mode.dark-mode .inline-hour-edit,
+        body.pro-mode.dark-mode .inline-day-edit,
+        body.pro-mode.dark-mode .inc-input {
+            background-color: #2b2740 !important;
+            color: #f8fafc !important;
+            -webkit-text-fill-color: #f8fafc !important;
+            border-color: #423b5e !important;
+        }
+        body.pro-mode.dark-mode .dynamic-row input:disabled {
+            background-color: #191626 !important;
+            color: #8b86a3 !important;
+            -webkit-text-fill-color: #8b86a3 !important;
+        }
+        body.pro-mode.dark-mode .btn-import,
+        body.pro-mode.dark-mode .quick-sound-btn {
+            background: #272338;
+            color: #c4b5fd;
+            border-color: var(--primary-color);
+        }
+        body.pro-mode.dark-mode .quick-del-btn { background: rgba(255, 127, 80, 0.14); }
+
+        body.pro-mode.dark-mode .calendar-container {
+            background: #1b1828;
+            border-color: var(--border-color);
+        }
+        body.pro-mode.dark-mode .calendar-header { background: #2a2440; color: #e9e4f5; }
+        body.pro-mode.dark-mode .calendar-cell { background: #1f1c2e; border-color: #2f2a44; }
+        body.pro-mode.dark-mode .cal-out-of-range { background: #161421; }
+        body.pro-mode.dark-mode .calendar-date { color: #b4b0cc; }
+        body.pro-mode.dark-mode .calendar-cell:not(.cal-out-of-range):not(.edit-mode-on):hover,
+        body.pro-mode.dark-mode .calendar-cell.cal-selected { background-color: rgba(255, 127, 80, 0.16); }
+        body.pro-mode.dark-mode .calendar-cell.edit-mode-on:hover { background-color: rgba(255, 127, 80, 0.24); }
+        body.pro-mode.dark-mode .cal-ot { background: rgba(46, 204, 113, 0.18); color: #4ade80; }
+        body.pro-mode.dark-mode .cal-leave { background: rgba(255, 127, 80, 0.2); color: #ff946b; }
+        body.pro-mode.dark-mode .cal-leave-special { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; }
+
+        body.pro-mode.dark-mode .record-table th {
+            background-color: #2a2440 !important;
+            color: #e9e4f5 !important;
+        }
+        body.pro-mode.dark-mode .record-table td { border-bottom-color: var(--border-color); }
+        body.pro-mode.dark-mode .badge-leave { background-color: rgba(255, 127, 80, 0.2); }
+        body.pro-mode.dark-mode .incentive-badge.pass,
+        body.pro-mode.dark-mode .gate-pill.ok {
+            background: rgba(46, 204, 113, 0.16);
+            border-color: rgba(46, 204, 113, 0.4);
+            color: #4ade80;
+        }
+        body.pro-mode.dark-mode .incentive-badge.fail,
+        body.pro-mode.dark-mode .gate-pill.ng {
+            background: rgba(255, 127, 80, 0.16);
+            border-color: rgba(255, 127, 80, 0.45);
+            color: #ff946b;
+        }
+        body.pro-mode.dark-mode .trend-indicator-sub.flat {
+            background: #211e30;
+            border-color: var(--border-color);
+        }
+        body.pro-mode.dark-mode .chart-bars { border-bottom-color: var(--border-color); }
+        body.pro-mode.dark-mode .bar { background-color: rgba(160, 132, 220, 0.3); }
+        body.pro-mode.dark-mode .bar:hover,
+        body.pro-mode.dark-mode .bar.active { background-color: var(--primary-hover); }
+
+        body.pro-mode.dark-mode .avatar-circle,
+        body.pro-mode.dark-mode .name-pill,
+        body.pro-mode.dark-mode .avatar-menu,
+        body.pro-mode.dark-mode .crop-modal {
+            background: #231f33;
+            border-color: #3d3657;
+        }
+        body.pro-mode.dark-mode .menu-btn { color: #e2e8f0; }
+        body.pro-mode.dark-mode .menu-btn:hover { color: #ffffff; }
+        body.pro-mode.dark-mode .crop-btn.secondary { background: #2f2a44; color: #e2e8f0; }
+        body.pro-mode.dark-mode .crop-stage { background: #14121f; }
+
     </style>
 </head>
 <body>
@@ -1784,6 +1973,9 @@
                             <span class="pro-slider"></span>
                         </label>
                     </div>
+                    <!-- PRO 專屬：深色／淺色主題切換鈕 -->
+                    <button type="button" id="btnDarkMode" class="btn-dark-toggle pro-only"
+                        onclick="toggleDarkMode()" title="切換深色／淺色主題" aria-label="切換深色主題">🌙</button>
                 </div>
             </div>
         </div>
@@ -2371,7 +2563,9 @@
             'pro_toast_unlocked': '✨ 彩蛋解鎖！已顯示 PRO 模式開關',
             'pro_toast_hidden': '🔒 已隱藏 PRO 模式開關',
             'pro_toast_on': '🚀 已開啟 PRO 完整版',
-            'pro_toast_off': '🍃 已切換回精簡版'
+            'pro_toast_off': '🍃 已切換回精簡版',
+            'dark_toast_on': '🌙 已切換為深色主題',
+            'dark_toast_off': '☀️ 已切換為淺色主題'
         },
         'vi': {
             'sys_title': '💰 Tính Lương & Làm Thêm Giờ', 'status_tag': 'Tháng Độc Lập / Đồng Bộ', 'lang_btn': '🌐 中文版',
@@ -2447,7 +2641,9 @@
             'pro_toast_unlocked': '✨ Mở khóa thành công! Đã hiện nút PRO',
             'pro_toast_hidden': '🔒 Đã ẩn nút PRO',
             'pro_toast_on': '🚀 Đã bật phiên bản PRO đầy đủ',
-            'pro_toast_off': '🍃 Đã chuyển về phiên bản rút gọn'
+            'pro_toast_off': '🍃 Đã chuyển về phiên bản rút gọn',
+            'dark_toast_on': '🌙 Đã bật giao diện tối',
+            'dark_toast_off': '☀️ Đã bật giao diện sáng'
         }
     };
 
@@ -2529,6 +2725,27 @@
     let incentiveConfig = JSON.parse(JSON.stringify(DEFAULT_INCENTIVE_CONFIG));
     const STORAGE_KEY = 'salaryApp_DynamicMonth_Data';
     const PRO_STORAGE_KEY = 'laix4_overtime_pro_mode';
+    const DARK_STORAGE_KEY = 'laix4_overtime_dark_mode';
+
+    function isDarkMode() {
+        return document.body.classList.contains('dark-mode');
+    }
+
+    function applyDarkMode(isDark) {
+        document.body.classList.toggle('dark-mode', isDark);
+        localStorage.setItem(DARK_STORAGE_KEY, isDark ? '1' : '0');
+        const btn = document.getElementById('btnDarkMode');
+        if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+    }
+
+    function toggleDarkMode() {
+        if (!isProMode()) return;
+        const nextDark = !isDarkMode();
+        applyDarkMode(nextDark);
+        playProSound(nextDark ? 'on' : 'off');
+        showProToast(nextDark ? t('dark_toast_on') : t('dark_toast_off'), nextDark);
+    }
+    window.toggleDarkMode = toggleDarkMode;
     // 獨立記錄 PRO 開關是否顯示，與 PRO 模式啟用狀態分開保存。
     const PRO_REVEALED_KEY = 'laix4_overtime_pro_revealed';
 
@@ -2635,6 +2852,7 @@
         // 還原 PRO 模式啟用狀態；此狀態不再影響開關本身的顯示／隱藏。
         const savedPro = localStorage.getItem(PRO_STORAGE_KEY) === '1';
         applyProMode(savedPro, false);
+        applyDarkMode(localStorage.getItem(DARK_STORAGE_KEY) === '1');
 
         // 獨立還原 PRO 開關顯示狀態；預設隱藏，重整後維持上次設定。
         const savedRevealed = localStorage.getItem(PRO_REVEALED_KEY) === '1';
@@ -2778,6 +2996,7 @@
 
         // 一併寫入 PRO 模式、個人名稱膠囊與目前語系設定
         dataObj.proMode = isProMode();
+        dataObj.darkMode = isDarkMode();
         dataObj.userName = document.getElementById('userNameInput')?.value
             ?? localStorage.getItem('profile_user_name')
             ?? '';
@@ -2807,6 +3026,11 @@
                     // 還原 PRO 模式開關狀態
                     if (typeof dataObj.proMode === 'boolean') {
                         localStorage.setItem(PRO_STORAGE_KEY, dataObj.proMode ? '1' : '0');
+                    }
+
+                    // 還原深色／淺色主題設定
+                    if (typeof dataObj.darkMode === 'boolean') {
+                        localStorage.setItem(DARK_STORAGE_KEY, dataObj.darkMode ? '1' : '0');
                     }
 
                     // 還原個人名稱膠囊（允許空字串，代表清空名稱）
@@ -2926,6 +3150,7 @@
         if(confirm(t('alert_clear'))) {
             localStorage.removeItem(STORAGE_KEY);
             localStorage.removeItem(PRO_STORAGE_KEY);
+            localStorage.removeItem(DARK_STORAGE_KEY);
             localStorage.removeItem(PRO_REVEALED_KEY);
             localStorage.removeItem('profile_user_name');
             try { await ProfileAvatarModule.clearAll(); } catch (e) {}
