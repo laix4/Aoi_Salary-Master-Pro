@@ -1700,6 +1700,64 @@
                 display: none;
             }
         }
+
+
+        /* ================= Designed by laix4 長按 1 秒進度填充動畫 ================= */
+        @keyframes proPressFill {
+            from { transform: scaleX(0); }
+            to   { transform: scaleX(1); }
+        }
+
+        .designer-tag {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .designer-tag.is-pressing {
+            transform: scale(0.96);
+            opacity: 0.95;
+        }
+
+        /* 精簡版：淺紫色進度由左至右填滿 */
+        .designer-tag.is-pressing::before {
+            content: "";
+            display: block;
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            width: 100%;
+            transform: scaleX(0);
+            transform-origin: left center;
+            background: linear-gradient(
+                90deg,
+                rgba(94, 72, 132, 0.20) 0%,
+                rgba(94, 72, 132, 0.42) 100%
+            );
+            animation: proPressFill 1s linear forwards;
+            pointer-events: none;
+        }
+
+        /* PRO 模式：以暖珊瑚橘進度填充取代原本流光 */
+        body.pro-mode .designer-tag.is-pressing::before {
+            display: block;
+            width: 100%;
+            z-index: -1;
+            transform-origin: left center;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0.18) 0%,
+                rgba(255, 127, 80, 0.62) 100%
+            );
+            animation: proPressFill 1s linear forwards;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .designer-tag.is-pressing::before {
+                animation-duration: 0.01ms;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -2471,6 +2529,8 @@
     let incentiveConfig = JSON.parse(JSON.stringify(DEFAULT_INCENTIVE_CONFIG));
     const STORAGE_KEY = 'salaryApp_DynamicMonth_Data';
     const PRO_STORAGE_KEY = 'laix4_overtime_pro_mode';
+    // 獨立記錄 PRO 開關是否顯示，與 PRO 模式啟用狀態分開保存。
+    const PRO_REVEALED_KEY = 'laix4_overtime_pro_revealed';
 
     /* ================= PRO 模式狀態、Toast、音效與彩蛋初始化 ================= */
     function isProMode() {
@@ -2572,24 +2632,73 @@
             }
         }
 
-        // 預設關閉（精簡版），若使用者之前手動開啟過則沿用
+        // 還原 PRO 模式啟用狀態；此狀態不再影響開關本身的顯示／隱藏。
         const savedPro = localStorage.getItem(PRO_STORAGE_KEY) === '1';
         applyProMode(savedPro, false);
-        if (savedPro) {
-            switchBox.classList.add('revealed');
+
+        // 獨立還原 PRO 開關顯示狀態；預設隱藏，重整後維持上次設定。
+        const savedRevealed = localStorage.getItem(PRO_REVEALED_KEY) === '1';
+        switchBox.classList.toggle('revealed', savedRevealed);
+
+        function setSwitchRevealed(isRevealed) {
+            switchBox.classList.toggle('revealed', isRevealed);
+            localStorage.setItem(PRO_REVEALED_KEY, isRevealed ? '1' : '0');
         }
 
         // 彩蛋：0.8 秒內連點 3 下 Designed by laix4 顯示／收合 PRO 開關
         let tapCount = 0;
         let tapTimer = null;
 
-        triggerEl.addEventListener('click', () => {
+        // 長按 1 秒解鎖；按住期間由 .is-pressing 顯示 CSS 進度填充。
+        let pressTimer = null;
+        let longPressTriggered = false;
+        const pressDuration = 1000;
+
+        function clearPressState() {
+            clearTimeout(pressTimer);
+            triggerEl.classList.remove('is-pressing');
+        }
+
+        triggerEl.addEventListener('pointerdown', (event) => {
+            if (event.pointerType === 'mouse' && event.button !== 0) return;
+            longPressTriggered = false;
+            clearPressState();
+            triggerEl.classList.add('is-pressing');
+            pressTimer = setTimeout(() => {
+                longPressTriggered = true;
+                triggerEl.classList.remove('is-pressing');
+                tapCount = 0;
+                clearTimeout(tapTimer);
+                const isRevealed = !switchBox.classList.contains('revealed');
+                setSwitchRevealed(isRevealed);
+                if (navigator.vibrate) navigator.vibrate(35);
+                playProSound(isRevealed ? 'unlock' : 'hide');
+                showProToast(
+                    isRevealed ? t('pro_toast_unlocked') : t('pro_toast_hidden'),
+                    isRevealed
+                );
+            }, pressDuration);
+        });
+
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach((eventName) => {
+            triggerEl.addEventListener(eventName, clearPressState);
+        });
+
+        triggerEl.addEventListener('click', (event) => {
+            // 長按完成後瀏覽器可能補送 click，避免重複切換或計入連點。
+            if (longPressTriggered) {
+                longPressTriggered = false;
+                event.preventDefault();
+                return;
+            }
+
             tapCount += 1;
             clearTimeout(tapTimer);
 
             if (tapCount >= 3) {
                 tapCount = 0;
-                const isRevealed = switchBox.classList.toggle('revealed');
+                const isRevealed = !switchBox.classList.contains('revealed');
+                setSwitchRevealed(isRevealed);
                 if (navigator.vibrate) navigator.vibrate(25);
                 playProSound(isRevealed ? 'unlock' : 'hide');
                 showProToast(
@@ -2817,6 +2926,7 @@
         if(confirm(t('alert_clear'))) {
             localStorage.removeItem(STORAGE_KEY);
             localStorage.removeItem(PRO_STORAGE_KEY);
+            localStorage.removeItem(PRO_REVEALED_KEY);
             localStorage.removeItem('profile_user_name');
             try { await ProfileAvatarModule.clearAll(); } catch (e) {}
             try { await QuickSoundModule.clearAll(); } catch (e) {}
